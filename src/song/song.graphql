@@ -1,0 +1,70 @@
+type Song {
+    id: ID!
+    title: String
+}
+
+type Query {
+    songs: [Song!]!
+    song(id: ID!): Song!
+}
+
+type Mutation {
+    createSong(createSongInput: CreateSongInput!): Song!
+    updateSong(id: ID!,updateSongInput: UpdateSongInput!): UpdateResult!
+    removeSong(id: ID!): DeleteResult!
+}
+
+input CreateSongInput {
+    title: String!
+}
+
+input UpdateSongInput {
+    title: String
+}
+
+type UpdateResult {
+    affected: Int!
+}
+
+type DeleteResult {
+    affected: Int!
+}
+
+
+# songs:
+{
+    songs {
+        id
+        title
+    }
+}
+# create:
+mutation {
+    createSong(createSongInput: {
+        title: "Lover"
+    }){
+        id
+        title
+    }
+}
+# query:
+{
+    song(id: "") {
+        id
+        title
+    }
+}
+# update:
+mutation {
+    updateSong(id:"",updateSongInput: {
+        title: "Lover Story"
+    }){
+        affected
+    }
+}
+# delete:
+mutation {
+    removeSong(id:""){
+        affected
+    }
+}
